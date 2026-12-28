@@ -7,6 +7,12 @@ abre.addEventListener('click', () => menu(abre.getAttribute('aria-expanded') !==
 $('#menu').addEventListener('click', ev => ev.target.closest('a') && menu(false))
 addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.body.classList.contains('menu-abierto')) { menu(false); abre.focus() } })
 
+// En el celular las preguntas se abren de a una
+if (matchMedia('(max-width:640px)').matches) for (const a of document.querySelectorAll('#preguntas article')) {
+  const d = document.createElement('details'), s = document.createElement('summary')
+  s.append(a.querySelector('h3')); d.append(s, ...a.childNodes); a.replaceWith(d)
+}
+
 // La foto acompana a la situacion que se esta mirando
 const fotos = document.querySelectorAll('.mira-fotos img')
 document.querySelectorAll('.situaciones li a').forEach((a, i) => {
@@ -33,6 +39,7 @@ const caja = $('.guia-caja')
 if (caja) {
   const preguntas = JSON.parse($('#guia-datos').textContent)
   let r = []
+  const aLaVista = () => { if (caja.getBoundingClientRect().top < 90) caja.scrollIntoView({ block: 'start' }) }
   const resultado = () => {
     const [donde, , declaro, abogado] = r
     const ahora = []
@@ -50,13 +57,14 @@ if (caja) {
     $('.boton', caja).href = base + '?text=' + encodeURIComponent(texto)
     $('button', caja).onclick = () => { r = []; mostrar(true) }
     $('h3', caja).focus({ preventScroll: true })
+    aLaVista()
   }
   const mostrar = foco => {
     const i = r.length
     if (i === preguntas.length) return resultado()
     const p = preguntas[i]
     caja.innerHTML = `<p class="avance">Pregunta ${i + 1} de ${preguntas.length}</p><h3 tabindex="-1">${p.p}</h3><div class="opciones">${p.o.map((o, n) => `<button type="button" data-n="${n}">${o}</button>`).join('')}</div>${i ? '<button class="enlace" type="button" data-volver>Volver</button>' : ''}`
-    if (foco) $('h3', caja).focus({ preventScroll: true })
+    if (foco) { $('h3', caja).focus({ preventScroll: true }); aLaVista() }
   }
   caja.addEventListener('click', ev => {
     const b = ev.target.closest('button'); if (!b) return
