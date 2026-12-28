@@ -25,6 +25,9 @@ def hacer(item):
     tono = ImageOps.colorize(ImageOps.grayscale(img), '#0d131c', '#f3f5f7', mid='#737c88')
     img = Image.blend(img, tono, frio).point(lambda v: min(255, int(v * brillo)))
     img.save(os.path.join(SALIDA, nombre + '.webp'), quality=76, method=6)
+    # Version para celular
+    chica = ImageOps.fit(img, (800, 600), Image.LANCZOS, centering=(.5, {'portada': .45, 'retrato': .2}.get(nombre, .5)))
+    chica.save(os.path.join(SALIDA, nombre + '-m.webp'), quality=70, method=6)
     return nombre
 
 if __name__ == '__main__':

@@ -12,12 +12,12 @@ const fuera = h => h.startsWith('https') ? ' target="_blank" rel="noopener"' : '
 const boton = (href, txt, clase = '') => `<a class="boton ${clase}" href="${href}"${fuera(href)}>${txt}</a>`
 const enlace = (href, txt) => `<a class="enlace" href="${href}"${fuera(href)}>${txt}</a>`
 const hola = 'Hola, quiero hacer una consulta con el Dr. Naím.'
-const foto = (n, alt, w = 1200, h = 853, extra = 'loading="lazy"') => `<img src="img/${n}.webp" alt="${alt}" width="${w}" height="${h}" ${extra}>`
+const foto = (n, alt, w = 1200, h = 853, extra = 'loading="lazy"') => `<picture><source media="(max-width:640px)" srcset="img/${n}-m.webp" width="800" height="600"><img src="img/${n}.webp" alt="${alt}" width="${w}" height="${h}" ${extra}></picture>`
 const retrato = `<figure class="retrato">${foto('retrato', 'Un hombre de traje azul trabaja en su escritorio', 1000, 1250)}<figcaption>Foto de muestra. Acá va la de Santiago.</figcaption></figure>`
 
 const formulario = `<form class="formulario" novalidate>
-  <label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required>
-  <label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" required>
+  <label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" enterkeyhint="next" required>
+  <label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" required>
   <label for="f-que">Qué pasó</label><textarea id="f-que" name="que" rows="4" required aria-describedby="f-nota"></textarea>
   <p class="nota" id="f-nota">La consulta es confidencial. Alcanza con una descripción breve, sin nombres ni datos sensibles. <a href="privacidad.html">Cómo se tratan sus datos</a>.</p>
   <p class="error" role="alert" hidden></p>
@@ -31,7 +31,7 @@ const datos = `<dl class="datos">
 </dl>`
 
 const pagina = ({ archivo, titulo, desc, cuerpo }) => writeFileSync(`sitio/${archivo}`, `<!doctype html>
-<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffffff">
 <title>${titulo}</title><meta name="description" content="${desc}"><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Inter:wght@400;500;600&display=swap">
@@ -44,7 +44,7 @@ const pagina = ({ archivo, titulo, desc, cuerpo }) => writeFileSync(`sitio/${arc
 <button class="abre-menu" aria-expanded="false" aria-controls="menu">Menú</button></header>
 <main id="contenido">${cuerpo}</main>
 <footer class="pie"><div class="pie-cols"><div><p class="marca">${e.nombre}<span>${e.bajada}</span></p><p>Abogado, ${e.matricula}<br>CABA y Provincia de Buenos Aires</p></div>
-<nav aria-label="Situaciones">${situaciones.map(s => `<a href="${s.slug}.html">${s.corto}</a>`).join('')}</nav>
+<nav class="pie-situaciones" aria-label="Situaciones">${situaciones.map(s => `<a href="${s.slug}.html">${s.corto}</a>`).join('')}</nav>
 <nav aria-label="Estudio"><a href="empresas.html">Empresas</a><a href="trayectoria.html">Trayectoria</a><a href="contacto.html">Contacto</a><a href="privacidad.html">Política de privacidad</a></nav></div>
 <p class="legal">La información de este sitio es general y no reemplaza el asesoramiento sobre un caso concreto. Prototipo de 2026: el teléfono, el email y la dirección son de muestra.</p></footer>
 <div class="fija"><a href="tel:${e.tel}">${ico.tel}Llamar</a><a href="${wa(hola)}" target="_blank" rel="noopener">${ico.wa}WhatsApp</a></div>
@@ -61,7 +61,7 @@ pagina({
   cuerpo: `
 <section class="portada"><div class="portada-texto"><h1>Defensa y querella en causas penales.</h1>
 <p class="bajada">Santiago J. Naím trabajó en el Ministerio Público Fiscal. Hoy ejerce de manera independiente en los fueros nacional, federal y de la Provincia de Buenos Aires.</p>
-<div class="puertas"><div><h2>Es urgente</h2><p>Una detención, un allanamiento o una citación para estos días.</p><a class="numero" href="tel:${e.tel}">${e.telefono}</a>${enlace(wa(hola), 'Escribir por WhatsApp')}</div>
+<div class="puertas"><div><h2>Es urgente</h2><p>Una detención, un allanamiento o una citación para estos días.</p><a class="numero" href="tel:${e.tel}"><span class="solo-cel">${ico.tel}Llamar al </span>${e.telefono}</a>${enlace(wa(hola), 'Escribir por WhatsApp')}</div>
 <div><h2>Quiero evaluar un caso</h2><p>Una causa en curso, una segunda opinión o un tema de su empresa.</p>${boton('contacto.html#reunion', 'Solicitar una reunión')}</div></div></div>
 ${foto('portada', 'Edificios históricos del centro de Buenos Aires', 1500, 1700, 'fetchpriority="high"')}</section>
 
@@ -83,7 +83,7 @@ const htmlGuia = `<section class="guia" id="guia" aria-labelledby="guia-t"><h2 i
 <div class="guia-caja" aria-live="polite"><noscript><p>La guía necesita JavaScript. Los pasos principales están más abajo.</p></noscript></div>
 <script type="application/json" id="guia-datos">${JSON.stringify(guia)}</script></section>`
 
-const lateral = (msj, emp) => `<aside class="lateral"><h2>${emp ? 'Hablemos con reserva' : 'Hable con un abogado'}</h2><a class="numero" href="tel:${e.tel}">${e.telefono}</a><p>Guardia penal, las 24 horas.</p>${emp ? boton('contacto.html#reunion', 'Solicitar una reunión') : boton(wa(msj), 'Escribir por WhatsApp')}</aside>`
+const lateral = (msj, emp) => `<aside class="lateral${emp ? '' : ' urgente'}"><h2>${emp ? 'Hablemos con reserva' : 'Hable con un abogado'}</h2><a class="numero" href="tel:${e.tel}">${e.telefono}</a><p>Guardia penal, las 24 horas.</p>${emp ? boton('contacto.html#reunion', 'Solicitar una reunión') : boton(wa(msj), 'Escribir por WhatsApp')}</aside>`
 
 for (const s of situaciones) {
   const emp = s.img === 'empresa'
