@@ -8,10 +8,21 @@ $('#menu').addEventListener('click', ev => ev.target.closest('a') && menu(false)
 addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.body.classList.contains('menu-abierto')) { menu(false); abre.focus() } })
 
 // En el celular las preguntas se abren de a una
-if (matchMedia('(max-width:640px)').matches) for (const a of document.querySelectorAll('#preguntas article')) {
+if (matchMedia('(max-width:640px)').matches) for (const a of document.querySelectorAll('.consultas article')) {
   const d = document.createElement('details'), s = document.createElement('summary')
   s.append(a.querySelector('h3')); d.append(s, ...a.childNodes); a.replaceWith(d)
 }
+
+// Medicion: deja los eventos en dataLayer, listos para la herramienta que se elija. Nunca datos personales
+const medir = (evento, tema) => (window.dataLayer = window.dataLayer || []).push({ event: evento, pagina: location.pathname.split('/').pop() || 'index.html', tema })
+document.addEventListener('click', ev => {
+  const h = ev.target.closest('a')?.href || ''
+  if (h.startsWith('tel:')) medir('llamar'); else if (h.startsWith('https://wa.me')) medir('whatsapp'); else if (h.includes('#reunion')) medir('pedir_reunion')
+})
+
+// El enlace desde Empresas ya trae el tema elegido
+const tema = new URLSearchParams(location.search).get('tema'), que = $('#f-que')
+if (que && tema && [...que.options].some(o => o.value === tema)) que.value = tema
 
 // La foto acompana a la situacion que se esta mirando
 const fotos = document.querySelectorAll('.mira-fotos img')
@@ -27,7 +38,8 @@ for (const f of document.querySelectorAll('.formulario')) f.addEventListener('su
   for (const c of f.elements) if (c.required) c.setAttribute('aria-invalid', falta.includes(c))
   const error = $('.error', f)
   error.hidden = !falta.length
-  if (falta.length) { error.textContent = 'Falta completar: ' + falta.map(c => f.querySelector(`label[for="${c.id}"]`).textContent.toLowerCase()).join(', ') + '.'; falta[0].focus(); return }
+  if (falta.length) { error.textContent = 'Falta completar: ' + falta.map(c => f.querySelector(`label[for="${c.id}"]`).firstChild.textContent.trim().toLowerCase()).join(', ') + '.'; falta[0].focus(); return }
+  medir('formulario', $('#f-que', f).value)
   const ok = document.createElement('div')
   ok.className = 'enviado'; ok.tabIndex = -1
   ok.innerHTML = '<h3>Consulta recibida</h3><p>Lo llamo al teléfono que dejó. Si es urgente, use la guardia.</p><p class="nota">Es un prototipo: el mensaje no se envió.</p>'
@@ -47,6 +59,7 @@ if (caja) {
     ahora.push(declaro === 1 ? 'Averigüe ante quién declaró y si firmó algo. No hace falta que declare de nuevo sin hablar con un abogado.' : 'Si puede hablar con su familiar, dígale que tiene derecho a no declarar hasta reunirse con su abogado.')
     ahora.push(abogado === 0 ? 'Pida un abogado cuanto antes. Si no tiene uno particular, le corresponde un defensor oficial.' : abogado === 1 ? 'El defensor oficial ya puede asistirlo. Si quiere designar a otro abogado, puede hacerlo.' : 'Hable primero con ese abogado. Si busca una segunda opinión, puede pedirla.')
     const texto = 'Hola, detuvieron a un familiar.\n' + preguntas.map((p, i) => `${p.p} ${p.o[r[i]]}.`).join('\n')
+    medir('guia_completa')
     const base = $('.fija a:last-child').href.split('?')[0]
     caja.innerHTML = `<h3 tabindex="-1">Qué hacer ahora</h3><ol class="hacer">${ahora.map(a => `<li><p>${a}</p></li>`).join('')}</ol>
       <div class="guia-dos"><div><h4>Tenga a mano</h4><p>Nombre completo y documento de su familiar, lugar de detención y, si lo sabe, número de causa.</p></div><div><h4>Evite</h4><p>Hablar del hecho por teléfono o mensajes, publicar en redes y contactar a la otra parte.</p></div></div>
