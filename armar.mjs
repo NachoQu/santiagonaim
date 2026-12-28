@@ -16,7 +16,7 @@ const escribir = (t, c = '') => boton(wa(t), 'Escribir por WhatsApp', 'wa', c)
 const reunion = (c = '') => boton('contacto.html#reunion', 'Solicitar una reunión', 'cal', c)
 const hola = 'Hola, quiero hacer una consulta con el Dr. Naím.'
 
-const retrato = `<div class="retrato" role="img" aria-label="Lugar reservado para la foto de Santiago J. Naím"><span>Foto de Santiago</span></div>`
+const retrato = `<figure class="retrato"><img src="img/retrato.webp" alt="Un hombre de traje azul trabaja en su escritorio" width="1000" height="1250" loading="lazy"><figcaption>Foto de muestra. Acá va la de Santiago.</figcaption></figure>`
 const formulario = `<form class="formulario" novalidate>
   <label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required>
   <label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" required>
@@ -56,7 +56,7 @@ const pagina = ({ archivo, titulo, desc, cuerpo, portada = false }) => writeFile
 <script src="sitio.js"></script></body></html>
 `)
 
-const cierre = `<section class="cierre"><img src="img/despacho.webp" alt="Un despacho con una mesa, sillas azules y un ventanal" width="1600" height="700" loading="lazy"><div class="cierre-texto"><h2>Empresas y casos complejos</h2><p>Asistencia a compañías, directivos y personas que necesitan evaluar una situación con tiempo y reserva.</p><div class="fila">${reunion('claro')}<a class="enlace" href="empresas.html">Cómo asisto a empresas</a></div></div></section>`
+const cierre = `<section class="cierre"><img src="img/despacho.webp" alt="Una persona toma notas en una reunión" width="1800" height="900" loading="lazy"><div class="cierre-texto"><h2>Empresas y casos complejos</h2><p>Asistencia a compañías, directivos y personas que necesitan evaluar una situación con tiempo y reserva.</p><div class="fila">${reunion('claro')}<a class="enlace" href="empresas.html">Cómo asisto a empresas</a></div></div></section>`
 
 const listaPasos = `<ol class="pasos">${pasos.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol>`
 const listaRecorrido = `<dl class="recorrido">${recorrido.map(([a, b, c]) => `<div><dt>${a}</dt><dd>${b}<small>${c}</small></dd></div>`).join('')}</dl>`
@@ -65,7 +65,7 @@ pagina({
   archivo: 'index.html', portada: true, titulo: 'Santiago J. Naím | Abogado penalista en CABA y PBA',
   desc: 'Defensa y querella en causas penales. Fueros nacional, federal y de la Provincia de Buenos Aires. Guardia las 24 horas.',
   cuerpo: `
-<section class="portada"><img src="img/portada.webp" alt="Dos sillas enfrentadas y una mesa, con la luz de una ventana sobre la pared" width="1600" height="900" fetchpriority="high">
+<section class="portada"><img src="img/portada.webp" alt="Edificios históricos del centro de Buenos Aires" width="2000" height="1250" fetchpriority="high">
 <div class="portada-texto"><h1>Defensa y querella en causas penales.</h1>
 <p>Experiencia en los dos lados del proceso penal, primero en el Ministerio Público Fiscal y hoy junto a la persona.</p>
 <div class="fila">${llamar('claro')}${escribir(hola, 'linea-clara')}</div></div>
@@ -76,7 +76,7 @@ pagina({
 <ul class="fueros"><li><strong>Nacional</strong>Juzgados y tribunales con sede en la Ciudad</li><li><strong>Federal</strong>Causas de competencia federal</li><li><strong>Provincial</strong>Provincia de Buenos Aires</li></ul></section>
 
 <section id="situacion" class="situaciones"><div class="ancho"><h2>¿Qué le está pasando?</h2>
-<ul>${situaciones.map(s => `<li><a href="${s.slug}.html"><img src="img/${s.img}.webp" alt="" width="900" height="640" loading="lazy"><div><h3>${s.corto}</h3><p>${s.resumen}</p></div><i>${ico.ir}</i></a></li>`).join('')}</ul></div></section>
+<ul>${situaciones.map(s => `<li><a href="${s.slug}.html"><img src="img/${s.img}.webp" alt="" width="1200" height="853" loading="lazy"><div><h3>${s.corto}</h3><p>${s.resumen}</p></div><i>${ico.ir}</i></a></li>`).join('')}</ul></div></section>
 
 <section id="como-trabajo" class="ancho bloque"><h2>Cómo trabajo</h2>${listaPasos}</section>
 
@@ -95,7 +95,7 @@ for (const s of situaciones) {
   pagina({
     archivo: `${s.slug}.html`, titulo: s.seo, desc: s.intro.replace(/"/g, ''),
     cuerpo: `
-<section class="interna ancho"><div><h1>${s.titulo}</h1><p class="intro">${s.intro}</p>${s.aviso ? `<p class="aviso">${s.aviso}</p>` : ''}<div class="fila">${emp ? reunion() + llamar('linea') : llamar() + escribir(s.mensaje, 'linea')}</div></div><img src="img/${s.img}.webp" alt="${s.alt}" width="900" height="640"></section>
+<section class="interna ancho"><div><h1>${s.titulo}</h1><p class="intro">${s.intro}</p>${s.aviso ? `<p class="aviso">${s.aviso}</p>` : ''}<div class="fila">${emp ? reunion() + llamar('linea') : llamar() + escribir(s.mensaje, 'linea')}</div></div><img src="img/${s.img}.webp" alt="${s.alt}" width="1200" height="853"></section>
 ${s.img === 'detenido' ? htmlGuia : ''}
 <section class="ancho bloque dos"><h2>Qué hacer ahora</h2><ol class="hacer">${s.hacer.map(([t, p]) => `<li><h3>${t}</h3><p>${p}</p></li>`).join('')}</ol></section>
 <section class="derechos"><div class="ancho dos"><h2>${emp ? 'Qué derechos tienen la empresa y sus directivos' : 'Qué derechos tiene la persona'}</h2><ul>${s.derechos.map(d => `<li>${d}</li>`).join('')}</ul></div></section>
@@ -107,7 +107,7 @@ ${s.img === 'detenido' ? htmlGuia : ''}
 pagina({
   archivo: 'empresas.html', titulo: 'Empresas y casos complejos | Santiago J. Naím, abogado penalista',
   desc: 'Asistencia penal a empresas y directivos, con reserva y una forma de trabajo clara. Solicite una reunión.',
-  cuerpo: `<section class="portada baja"><img src="img/empresa.webp" alt="Una sala de reuniones con una mesa larga y sillas azules" width="1600" height="900"><div class="portada-texto"><h1>Empresas y casos complejos</h1><p>Para quien necesita evaluar una situación penal con tiempo, reserva y una opinión fundada.</p><div class="fila">${reunion('claro')}</div></div></section>
+  cuerpo: `<section class="portada baja"><img src="img/empresa.webp" alt="Una sala de reuniones con una mesa larga y un ventanal" width="2000" height="1250"><div class="portada-texto"><h1>Empresas y casos complejos</h1><p>Para quien necesita evaluar una situación penal con tiempo, reserva y una opinión fundada.</p><div class="fila">${reunion('claro')}</div></div></section>
 <section class="ancho bloque dos"><h2>En qué puedo asistirlo</h2><ol class="hacer sin-numero">
 <li><h3>Defensa de la empresa y sus directivos</h3><p>Cuando hay una causa abierta o una citación. Se analiza por separado la situación de la compañía y la de cada persona.</p></li>
 <li><h3>La empresa como víctima</h3><p>Denuncia y querella por fraudes, administración infiel u otros hechos que la perjudiquen.</p></li>

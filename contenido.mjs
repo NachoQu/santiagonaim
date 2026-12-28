@@ -14,7 +14,7 @@ export const estudio = {
 export const situaciones = [
   {
     slug: 'detuvieron-a-un-familiar', img: 'detenido', corto: 'Detuvieron a un familiar',
-    alt: 'Una puerta entreabierta deja entrar luz a un cuarto oscuro',
+    alt: 'Un pasillo con puertas cerradas y luz al fondo',
     resumen: 'Qué averiguar, qué no decir y cómo hacer que tenga un abogado cuanto antes.',
     titulo: 'Detuvieron a un familiar', seo: 'Familiar detenido: qué hacer | Abogado penalista CABA',
     intro: 'Lo primero es saber dónde está y que no declare sin haber hablado antes con un abogado. Lo demás se ordena después.',
@@ -30,7 +30,7 @@ export const situaciones = [
   },
   {
     slug: 'me-citaron-a-indagatoria', img: 'indagatoria', corto: 'Me citaron a indagatoria',
-    alt: 'Una silla vacía frente a una pared iluminada',
+    alt: 'Una silla vacía y su sombra en una oficina',
     resumen: 'Qué significa la citación y qué conviene preparar antes de presentarse.',
     titulo: 'Me citaron a indagatoria', seo: 'Citación a indagatoria: qué hacer | Abogado penalista CABA',
     intro: 'La indagatoria es el acto en el que se le informa de qué se lo acusa y puede dar su versión. Conviene llegar con la causa leída y una decisión tomada.',
@@ -46,7 +46,7 @@ export const situaciones = [
   },
   {
     slug: 'recibi-una-notificacion', img: 'notificacion', corto: 'Me llegó una notificación o denuncia',
-    alt: 'Un sobre cerrado sobre una mesa de madera',
+    alt: 'Dos manos sostienen una hoja sobre una mesa de madera',
     resumen: 'Cómo leerla, qué plazo puede estar corriendo y qué evitar.',
     titulo: 'Me llegó una notificación o denuncia', seo: 'Notificación penal o denuncia en mi contra | Abogado penalista',
     intro: 'Una notificación no quiere decir que haya una condena ni que vaya a haberla. Sí puede tener un plazo, y por eso conviene revisarla el mismo día.',
@@ -62,7 +62,7 @@ export const situaciones = [
   },
   {
     slug: 'fui-victima-de-un-delito', img: 'victima', corto: 'Fui víctima de un delito',
-    alt: 'Dos sillas, una al lado de la otra, frente a una pared con luz',
+    alt: 'Una mano sostiene a otra',
     resumen: 'Cómo denunciar, qué conservar y cómo participar de la causa.',
     titulo: 'Fui víctima de un delito', seo: 'Víctima de un delito: denuncia y querella | Abogado penalista CABA',
     intro: 'La víctima puede ser parte de la causa: proponer pruebas, ser escuchada y pedir que se investigue. No tiene que limitarse a esperar.',
@@ -79,7 +79,7 @@ export const situaciones = [
   },
   {
     slug: 'quiero-cambiar-de-abogado', img: 'cambio', corto: 'Quiero cambiar de abogado',
-    alt: 'Una carpeta azul con un expediente y hojas sueltas sobre una mesa',
+    alt: 'Dos personas revisan documentos en una mesa',
     resumen: 'Cómo se hace el cambio y qué pasa con lo que ya está en curso.',
     titulo: 'Quiero cambiar de abogado', seo: 'Cambiar de abogado en una causa penal | CABA y PBA',
     intro: 'Puede cambiar de defensor durante la causa. Lo importante es hacerlo de manera ordenada, sin dejar plazos sin cubrir.',
@@ -95,7 +95,7 @@ export const situaciones = [
   },
   {
     slug: 'mi-empresa-enfrenta-una-causa', img: 'empresa', corto: 'Mi empresa enfrenta una causa penal',
-    alt: 'Una sala de reuniones con una mesa larga y sillas azules',
+    alt: 'Una sala de reuniones con una mesa larga y un ventanal',
     resumen: 'Qué ordenar puertas adentro y quién debería hablar en nombre de la empresa.',
     titulo: 'Mi empresa enfrenta una causa penal', seo: 'Causa penal contra una empresa o sus directivos | Abogado penalista',
     intro: 'Una causa puede alcanzar a la empresa, a sus directivos o a ambos, y sus intereses no siempre coinciden. Lo primero es ordenar la información y quién habla.',
