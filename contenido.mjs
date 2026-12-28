@@ -1,4 +1,7 @@
 // Todo lo que se edita del sitio esta aca. Despues: node armar.mjs
+// Direccion final del sitio y si Google puede mostrarlo. Con datos de muestra queda en false
+export const sitio = { url: 'https://nachoqu.github.io/santiagonaim/', publicado: false, revisado: '2026-12-28' }
+
 export const estudio = {
   nombre: 'Santiago J. Naím',
   bajada: 'Estudio penal',
@@ -52,7 +55,7 @@ export const situaciones = [
     slug: 'recibi-una-notificacion', img: 'notificacion', corto: 'Me llegó una notificación o denuncia',
     alt: 'Dos manos sostienen una hoja sobre una mesa de madera',
     resumen: 'Cómo leerla, qué plazo puede estar corriendo y qué evitar.',
-    titulo: 'Me llegó una notificación o denuncia', seo: 'Notificación penal o denuncia en mi contra | Abogado penalista',
+    titulo: 'Me llegó una notificación o denuncia', seo: 'Notificación penal o denuncia: qué hacer | Abogado penalista',
     intro: 'Una notificación no quiere decir que haya una condena ni que vaya a haberla. Sí puede tener un plazo, y por eso conviene revisarla el mismo día.',
     hacer: [
       ['Anote cuándo la recibió', 'Guarde también el sobre: la fecha de entrega puede importar.'],
@@ -70,7 +73,7 @@ export const situaciones = [
     slug: 'fui-victima-de-un-delito', img: 'victima', corto: 'Fui víctima de un delito',
     alt: 'Una mano sostiene a otra',
     resumen: 'Cómo denunciar, qué conservar y cómo participar de la causa.',
-    titulo: 'Fui víctima de un delito', seo: 'Víctima de un delito: denuncia y querella | Abogado penalista CABA',
+    titulo: 'Fui víctima de un delito', seo: 'Víctima de un delito: denuncia y querella | Abogado CABA',
     intro: 'La víctima puede ser parte de la causa: proponer pruebas, ser escuchada y pedir que se investigue. No tiene que limitarse a esperar.',
     aviso: 'Si está en peligro en este momento, llame al 911.',
     hacer: [
@@ -107,7 +110,7 @@ export const situaciones = [
     slug: 'mi-empresa-enfrenta-una-causa', img: 'empresa', corto: 'Mi empresa enfrenta una causa penal',
     alt: 'Un edificio de oficinas de noche, con un piso iluminado',
     resumen: 'Qué ordenar puertas adentro y quién debería hablar en nombre de la empresa.',
-    titulo: 'Mi empresa enfrenta una causa penal', seo: 'Causa penal contra una empresa o sus directivos | Abogado penalista',
+    titulo: 'Mi empresa enfrenta una causa penal', seo: 'Causa penal contra una empresa | Abogado penalista CABA',
     intro: 'Una causa puede alcanzar a la empresa, a sus directivos o a ambos, y sus intereses no siempre coinciden. Lo primero es ordenar la información y quién habla.',
     hacer: [
       ['Defina un único interlocutor', 'Una sola persona recibe las novedades y habla con el abogado.'],
@@ -140,6 +143,9 @@ export const llamada = {
 }
 
 export const preguntas = {
+  quien: ['¿Qué hace un abogado penalista?', 'Defiende a quien está acusado de un delito o representa a la víctima como querellante. Interviene desde la denuncia o la detención hasta el juicio y los recursos.'],
+  cuando: ['¿Cuándo conviene llamar a un abogado penalista?', 'Antes de declarar o de responder una citación. También ante una detención, un allanamiento o una denuncia, para saber qué plazos corren.'],
+  zona: ['¿En qué zonas trabaja Santiago J. Naím?', 'En la Ciudad de Buenos Aires y en zona norte. Interviene en los fueros nacional y federal, y en el fuero penal de la Provincia de Buenos Aires.'],
   traer: ['¿Qué necesito para la primera consulta?', 'Nada en especial. Si tiene una citación, una notificación o un número de causa, téngalo a mano.'],
   confidencial: ['¿La consulta es confidencial?', 'Sí. Lo que le cuenta a un abogado está protegido por el secreto profesional, aunque después decida no contratarlo.'],
   declarar: ['¿Puedo negarme a declarar?', 'Sí. Nadie está obligado a declarar contra sí mismo y negarse no implica admitir nada. Conviene decidirlo con su abogado.'],
