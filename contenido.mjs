@@ -118,6 +118,7 @@ export const pasos = [
 ]
 
 export const preguntas = [
+  ['¿Qué necesito para la primera consulta?', 'Nada en especial. Si tiene una citación, una notificación o un número de causa, téngalo a mano.'],
   ['¿La consulta es confidencial?', 'Sí. Lo que le cuenta a un abogado está protegido por el secreto profesional, aunque después decida no contratarlo.'],
   ['¿Puedo negarme a declarar?', 'Sí. Nadie está obligado a declarar contra sí mismo y negarse no implica admitir nada. Conviene decidirlo con su abogado.'],
   ['¿Qué diferencia hay entre defensa y querella?', 'La defensa asiste a quien está acusado. La querella representa a la víctima dentro de la causa. El estudio trabaja en los dos lados, nunca en la misma causa.'],

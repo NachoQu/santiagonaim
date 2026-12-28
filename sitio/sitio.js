@@ -1,5 +1,4 @@
 const $ = (s, r = document) => r.querySelector(s)
-const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
 
 // Menu del celular
 const abre = $('.abre-menu')
@@ -8,18 +7,12 @@ abre.addEventListener('click', () => menu(abre.getAttribute('aria-expanded') !==
 $('#menu').addEventListener('click', ev => ev.target.closest('a') && menu(false))
 addEventListener('keydown', ev => { if (ev.key === 'Escape' && document.body.classList.contains('menu-abierto')) { menu(false); abre.focus() } })
 
-// El parrafo de presentacion se completa palabra por palabra al bajar
-const revela = $('.revela')
-if (revela && !quieto) {
-  revela.innerHTML = revela.textContent.split(' ').map(p => `<span>${p}</span>`).join(' ')
-  const palabras = [...revela.children]
-  const pintar = () => {
-    const r = revela.getBoundingClientRect()
-    const n = (innerHeight * .88 - r.top) / (innerHeight * .45) * palabras.length
-    palabras.forEach((p, i) => p.classList.toggle('leida', i < n))
-  }
-  addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar); pintar()
-}
+// La foto acompana a la situacion que se esta mirando
+const fotos = document.querySelectorAll('.mira-fotos img')
+document.querySelectorAll('.situaciones li a').forEach((a, i) => {
+  const ver = () => fotos.forEach((f, n) => f.classList.toggle('activa', n === i))
+  a.addEventListener('mouseenter', ver); a.addEventListener('focus', ver)
+})
 
 // Formulario de muestra: valida y confirma, pero no envia nada
 for (const f of document.querySelectorAll('.formulario')) f.addEventListener('submit', ev => {
@@ -51,7 +44,7 @@ if (caja) {
     caja.innerHTML = `<h3 tabindex="-1">Qué hacer ahora</h3><ol class="hacer">${ahora.map(a => `<li><p>${a}</p></li>`).join('')}</ol>
       <div class="guia-dos"><div><h4>Tenga a mano</h4><p>Nombre completo y documento de su familiar, lugar de detención y, si lo sabe, número de causa.</p></div><div><h4>Evite</h4><p>Hablar del hecho por teléfono o mensajes, publicar en redes y contactar a la otra parte.</p></div></div>
       <h4>Su mensaje para WhatsApp</h4><pre></pre>
-      <div class="fila"><a class="boton" target="_blank" rel="noopener"><span>Enviar por WhatsApp</span></a><button class="enlace" type="button">Empezar de nuevo</button></div>
+      <div class="fila"><a class="boton" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="enlace" type="button">Empezar de nuevo</button></div>
       <p class="nota">Es una orientación general y no reemplaza el asesoramiento de un abogado.</p>`
     $('pre', caja).textContent = texto
     $('.boton', caja).href = base + '?text=' + encodeURIComponent(texto)
